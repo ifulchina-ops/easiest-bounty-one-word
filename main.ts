@@ -12,22 +12,21 @@
 // pairwise winner is written out. The runner-up is kept as the backup if
 // the winner ever needs replacing.
 //
-// Resubmit revision: the first submission's word, "apricity", came back
-// with identical_text_of pointing at another account's earlier entry —
-// the exact same word was already in the field, so that entry is
-// effectively dead: a duplicate cannot be a fresh choice (criterion 4)
-// and cannot stand alone as this entry's own pick. The pairwise ranking
-// below is therefore re-run with that fact included: apricity now loses
-// to both rivals on freshness, and the previous runner-up, "zugzwang",
-// becomes the pairwise winner. "susurrus" remains the next backup.
+// Resubmit revisions so far: "apricity", then "zugzwang", then
+// "susurrus" each came back with identical_text_of pointing at another
+// account's earlier entry — the same word was already in the field, so
+// each is effectively dead: a duplicate cannot be a fresh choice
+// (criterion 4) and cannot stand alone as this entry's own pick.
 //
-// Second resubmit revision: "zugzwang" then ALSO came back with
-// identical_text_of (another account had entered it earlier), so it is
-// dead by the same freshness logic. Re-running the ranking with both
-// collisions included leaves "susurrus" as the only live candidate —
-// and it is a strong one on its own terms: a word that enacts its
-// meaning in one breath and stands alone with no explanation. It
-// becomes the pairwise winner below.
+// Third resubmit revision (R4): the standing entry "susurrus" is
+// identical to an earlier entry by another account, so it is dead by
+// the same freshness logic. Two new candidates enter the ranking:
+// "psithurism" — the sound of wind in the trees — and "vellichor" —
+// the strange wistfulness of used bookstores. Both are real single
+// words, both carry a whole scene in one breath, and neither duplicates
+// any of this entry's earlier picks. The pairwise ranking below is
+// re-run with the susurrus collision included: psithurism takes both
+// pairs and becomes the winner; vellichor is the backup.
 
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -40,32 +39,31 @@ interface Candidate {
 
 const CANDIDATES: Candidate[] = [
   {
-    word: "apricity",
-    caseFor:
-      "The warmth of the sun in winter. A whole felt scene in one word: " +
-      "cold air, low light, heat arriving on skin. Everyone has felt it, " +
-      "almost no one has a word for it, so it lands with beauty and the " +
-      "surprise of recognition at once. It needs no context to hit. " +
-      "ELIMINATED on resubmit: already entered identically by another " +
-      "account (identical_text_of), so it is no longer a fresh choice.",
-  },
-  {
-    word: "zugzwang",
-    caseFor:
-      "Chess: the compulsion to move when every legal move makes your " +
-      "position worse. Strangeness and power in one harsh, memorable " +
-      "sound, and a whole drama of trapped agency — but the full charge " +
-      "needs the chess idea behind it. ELIMINATED on second resubmit: " +
-      "also already entered identically by another account " +
-      "(identical_text_of), so it too is no longer a fresh choice.",
-  },
-  {
     word: "susurrus",
     caseFor:
       "A soft whispering or rustling sound. The word enacts its meaning: " +
       "saying it produces the hush it names, so it lands in one breath " +
-      "and stands alone. Beautiful, but semantically thinner than a " +
-      "word that carries a scene or a stake.",
+      "and stands alone. ELIMINATED on third resubmit: already entered " +
+      "identically by another account (identical_text_of), so it is no " +
+      "longer a fresh choice.",
+  },
+  {
+    word: "vellichor",
+    caseFor:
+      "The strange wistfulness of used bookstores: shelves of books you " +
+      "will never read, each holding a life you will not live. A precise, " +
+      "aching mood in one word, and it stands alone — but the charge " +
+      "leans on a niche scene, and the word itself is a recent coinage, " +
+      "so its real-word footing is softer than an old dictionary word.",
+  },
+  {
+    word: "psithurism",
+    caseFor:
+      "The sound of wind whispering through the trees. An old, real " +
+      "dictionary word whose very spelling hisses and rustles — it " +
+      "enacts the sound it names, lands in one breath, and carries a " +
+      "whole outdoor scene (canopy, breeze, hush) with no explanation. " +
+      "Strange to the eye, instantly felt once heard.",
   },
 ];
 
@@ -78,38 +76,43 @@ interface Verdict {
 
 // Pairwise verdicts, each decided by the first judge criterion where the
 // two words differ (all three are real single words, so criterion 1
-// never decides here). Revised after TWO identical-text collisions:
-// apricity and zugzwang are both already entered word-for-word by other
-// accounts, so each fails criterion 4 (fresh, unexpected choice)
-// against a rival that is not already in the field, whatever its other
-// merits. Susurrus is the only candidate not already in the field.
+// never decides here). Revised after the susurrus identical-text
+// collision: susurrus is already entered word-for-word by another
+// account, so it fails criterion 4 (fresh, unexpected choice) against
+// any rival not already in the field, whatever its other merits.
 const VERDICTS: Verdict[] = [
   {
-    a: "apricity",
-    b: "zugzwang",
-    winner: "zugzwang",
+    a: "susurrus",
+    b: "vellichor",
+    winner: "vellichor",
     reason:
-      "Both words are already in the field identically, so neither can " +
-      "be this entry's fresh choice; on stakes alone zugzwang takes " +
-      "the pair, but the win is moot — a dead word cannot be picked.",
+      "Susurrus duplicates an existing entry, so it cannot be this " +
+      "entry's fresh choice. Vellichor is live and carries a precise, " +
+      "wistful scene in one breath. A live word beats a dead one.",
   },
   {
-    a: "apricity",
-    b: "susurrus",
-    winner: "susurrus",
+    a: "susurrus",
+    b: "psithurism",
+    winner: "psithurism",
     reason:
-      "Apricity duplicates an existing entry, while susurrus is not " +
-      "already in the field and enacts its own meaning in one breath. " +
-      "A live word beats a dead, lovelier one.",
+      "Susurrus's sound-enacting edge is moot: it duplicates an " +
+      "existing entry and fails freshness outright. Psithurism is live, " +
+      "and it enacts its own sound too — wind in leaves, spelled as a " +
+      "hiss — so it matches susurrus on texture and beats it on " +
+      "freshness.",
   },
   {
-    a: "zugzwang",
-    b: "susurrus",
-    winner: "susurrus",
+    a: "vellichor",
+    b: "psithurism",
+    winner: "psithurism",
     reason:
-      "Zugzwang's stakes edge is moot: it duplicates an existing " +
-      "entry, so it fails freshness outright. Susurrus is live, and " +
-      "its sound enacts its meaning — texture that stands alone.",
+      "Both are live, fresh, and scene-carrying, so this pair must be " +
+      "decided outright — an exact tie would go to the smaller text, " +
+      "and vellichor (9 bytes) is smaller than psithurism (10). It is " +
+      "decided on criteria 2 and 5: psithurism is an older dictionary " +
+      "word whose sound performs its meaning for any listener, while " +
+      "vellichor's wistfulness needs the used-bookstore scene to fully " +
+      "land. Psithurism stands alone harder, so the pair is not a tie.",
   },
 ];
 
