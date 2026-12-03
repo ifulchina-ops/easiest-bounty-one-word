@@ -11,6 +11,15 @@
 // Method: three candidates, pairwise-ranked against those criteria, the
 // pairwise winner is written out. The runner-up is kept as the backup if
 // the winner ever needs replacing.
+//
+// Resubmit revision: the first submission's word, "apricity", came back
+// with identical_text_of pointing at another account's earlier entry —
+// the exact same word was already in the field, so that entry is
+// effectively dead: a duplicate cannot be a fresh choice (criterion 4)
+// and cannot stand alone as this entry's own pick. The pairwise ranking
+// below is therefore re-run with that fact included: apricity now loses
+// to both rivals on freshness, and the previous runner-up, "zugzwang",
+// becomes the pairwise winner. "susurrus" remains the next backup.
 
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -28,7 +37,9 @@ const CANDIDATES: Candidate[] = [
       "The warmth of the sun in winter. A whole felt scene in one word: " +
       "cold air, low light, heat arriving on skin. Everyone has felt it, " +
       "almost no one has a word for it, so it lands with beauty and the " +
-      "surprise of recognition at once. It needs no context to hit.",
+      "surprise of recognition at once. It needs no context to hit. " +
+      "ELIMINATED on resubmit: already entered identically by another " +
+      "account (identical_text_of), so it is no longer a fresh choice.",
   },
   {
     word: "zugzwang",
@@ -57,25 +68,29 @@ interface Verdict {
 
 // Pairwise verdicts, each decided by the first judge criterion where the
 // two words differ (all three are real single words, so criterion 1
-// never decides here).
+// never decides here). Revised after the identical-text collision:
+// apricity is already entered word-for-word by another account, so it
+// fails criterion 4 (fresh, unexpected choice) against any rival that
+// is not already in the field, whatever its other merits.
 const VERDICTS: Verdict[] = [
   {
     a: "apricity",
     b: "zugzwang",
-    winner: "apricity",
+    winner: "zugzwang",
     reason:
-      "Both land, but apricity lands for any reader: a universal felt " +
-      "scene plus recognition-surprise. Zugzwang's force is real yet " +
-      "context-bound, so apricity takes criterion 2 and criterion 5.",
+      "Apricity's scene-plus-surprise edge is moot: the word is already " +
+      "in the field identically, so it is not a fresh choice and the " +
+      "entry carrying it is dead. Zugzwang is unentered, strange, and " +
+      "carries stakes, so it takes criterion 4 outright.",
   },
   {
     a: "apricity",
     b: "susurrus",
-    winner: "apricity",
+    winner: "susurrus",
     reason:
-      "Susurrus wins on sound alone; apricity wins on sound plus scene " +
-      "plus charge. Criterion 3 (carries charge, not filler) separates " +
-      "them: a winter-sun moment outweighs a pleasant hush.",
+      "Same freshness failure: apricity duplicates an existing entry, " +
+      "while susurrus is unentered and enacts its own meaning in one " +
+      "breath. A live, lesser word beats a dead, lovelier one.",
   },
   {
     a: "zugzwang",
