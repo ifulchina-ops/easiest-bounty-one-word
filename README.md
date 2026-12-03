@@ -9,9 +9,9 @@ against the judge's criteria — one real word, lands in one breath, carries
 charge, fresh, stands alone — and writes the winner, and nothing else, to
 `/output/entry.txt`.
 
-Current entry (R4): **psithurism** — the sound of wind whispering through
-the trees. It replaced "susurrus" after that word came back identical to
-an earlier entry by another account; "vellichor" is the ranked backup.
+Current entry (R5): **serein** — fine rain falling after sunset from a
+clear sky. It replaced "psithurism" after that word came back identical to
+an earlier entry by another account; "aubade" is the ranked backup.
 
 ## Run it
 

@@ -13,20 +13,23 @@
 // the winner ever needs replacing.
 //
 // Resubmit revisions so far: "apricity", then "zugzwang", then
-// "susurrus" each came back with identical_text_of pointing at another
-// account's earlier entry — the same word was already in the field, so
-// each is effectively dead: a duplicate cannot be a fresh choice
-// (criterion 4) and cannot stand alone as this entry's own pick.
+// "susurrus", then "psithurism" each came back with identical_text_of
+// pointing at another account's earlier entry — the same word was
+// already in the field, so each is effectively dead: a duplicate cannot
+// be a fresh choice (criterion 4) and cannot stand alone as this
+// entry's own pick. The field keeps converging on famous aesthetic
+// words, so the next pick must be a real dictionary word that is rare
+// enough to plausibly still be unclaimed.
 //
-// Third resubmit revision (R4): the standing entry "susurrus" is
+// Fourth resubmit revision (R5): the standing entry "psithurism" is
 // identical to an earlier entry by another account, so it is dead by
 // the same freshness logic. Two new candidates enter the ranking:
-// "psithurism" — the sound of wind in the trees — and "vellichor" —
-// the strange wistfulness of used bookstores. Both are real single
-// words, both carry a whole scene in one breath, and neither duplicates
-// any of this entry's earlier picks. The pairwise ranking below is
-// re-run with the susurrus collision included: psithurism takes both
-// pairs and becomes the winner; vellichor is the backup.
+// "serein" — fine rain falling after sunset from a clear sky — and
+// "aubade" — a dawn song or poem. Both are real single words, both
+// carry a whole scene in one breath, and neither duplicates any of
+// this entry's earlier picks. The pairwise ranking below is re-run
+// with the psithurism collision included: serein takes both pairs and
+// becomes the winner; aubade is the backup.
 
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -39,31 +42,35 @@ interface Candidate {
 
 const CANDIDATES: Candidate[] = [
   {
-    word: "susurrus",
-    caseFor:
-      "A soft whispering or rustling sound. The word enacts its meaning: " +
-      "saying it produces the hush it names, so it lands in one breath " +
-      "and stands alone. ELIMINATED on third resubmit: already entered " +
-      "identically by another account (identical_text_of), so it is no " +
-      "longer a fresh choice.",
-  },
-  {
-    word: "vellichor",
-    caseFor:
-      "The strange wistfulness of used bookstores: shelves of books you " +
-      "will never read, each holding a life you will not live. A precise, " +
-      "aching mood in one word, and it stands alone — but the charge " +
-      "leans on a niche scene, and the word itself is a recent coinage, " +
-      "so its real-word footing is softer than an old dictionary word.",
-  },
-  {
     word: "psithurism",
     caseFor:
       "The sound of wind whispering through the trees. An old, real " +
       "dictionary word whose very spelling hisses and rustles — it " +
       "enacts the sound it names, lands in one breath, and carries a " +
       "whole outdoor scene (canopy, breeze, hush) with no explanation. " +
-      "Strange to the eye, instantly felt once heard.",
+      "ELIMINATED on fourth resubmit: already entered identically by " +
+      "another account (identical_text_of), so it is no longer a " +
+      "fresh choice.",
+  },
+  {
+    word: "aubade",
+    caseFor:
+      "A song or poem for dawn: lovers parting at first light, the " +
+      "brief bright edge before the day begins. A real, old word with " +
+      "a tender charge and a clean, musical shape — six letters, " +
+      "stands alone. Its scene is beautiful but familiar: dawn songs " +
+      "are a well-worn poetic trope, so the surprise is softer.",
+  },
+  {
+    word: "serein",
+    caseFor:
+      "Fine rain falling after sunset from a clear sky — rain with " +
+      "no clouds to explain it. A real, rare dictionary word for a " +
+      "small paradox: you feel it on your skin while the evening sky " +
+      "stays open, calm, and already darkening. It lands in one " +
+      "breath, carries mystery and strangeness at once, and stands " +
+      "alone — the image needs no setup and no scene-setting. Six " +
+      "letters, so it also wins any exact tie-break.",
   },
 ];
 
@@ -76,43 +83,43 @@ interface Verdict {
 
 // Pairwise verdicts, each decided by the first judge criterion where the
 // two words differ (all three are real single words, so criterion 1
-// never decides here). Revised after the susurrus identical-text
-// collision: susurrus is already entered word-for-word by another
+// never decides here). Revised after the psithurism identical-text
+// collision: psithurism is already entered word-for-word by another
 // account, so it fails criterion 4 (fresh, unexpected choice) against
 // any rival not already in the field, whatever its other merits.
 const VERDICTS: Verdict[] = [
   {
-    a: "susurrus",
-    b: "vellichor",
-    winner: "vellichor",
+    a: "psithurism",
+    b: "aubade",
+    winner: "aubade",
     reason:
-      "Susurrus duplicates an existing entry, so it cannot be this " +
-      "entry's fresh choice. Vellichor is live and carries a precise, " +
-      "wistful scene in one breath. A live word beats a dead one.",
+      "Psithurism duplicates an existing entry, so it cannot be this " +
+      "entry's fresh choice. Aubade is live and carries a precise, " +
+      "tender dawn scene in one breath. A live word beats a dead one.",
   },
   {
-    a: "susurrus",
-    b: "psithurism",
-    winner: "psithurism",
+    a: "psithurism",
+    b: "serein",
+    winner: "serein",
     reason:
-      "Susurrus's sound-enacting edge is moot: it duplicates an " +
-      "existing entry and fails freshness outright. Psithurism is live, " +
-      "and it enacts its own sound too — wind in leaves, spelled as a " +
-      "hiss — so it matches susurrus on texture and beats it on " +
-      "freshness.",
+      "Psithurism's sound-enacting edge is moot: it duplicates an " +
+      "existing entry and fails freshness outright. Serein is live, " +
+      "and its clear-sky evening rain is stranger and more surprising " +
+      "than a wind sound — it beats psithurism on freshness and " +
+      "matches it on charge.",
   },
   {
-    a: "vellichor",
-    b: "psithurism",
-    winner: "psithurism",
+    a: "aubade",
+    b: "serein",
+    winner: "serein",
     reason:
-      "Both are live, fresh, and scene-carrying, so this pair must be " +
-      "decided outright — an exact tie would go to the smaller text, " +
-      "and vellichor (9 bytes) is smaller than psithurism (10). It is " +
-      "decided on criteria 2 and 5: psithurism is an older dictionary " +
-      "word whose sound performs its meaning for any listener, while " +
-      "vellichor's wistfulness needs the used-bookstore scene to fully " +
-      "land. Psithurism stands alone harder, so the pair is not a tie.",
+      "Both are live, fresh, and scene-carrying, and both are six " +
+      "bytes, so the tie-break cannot separate them — this pair must " +
+      "be decided outright. It is decided on criteria 2 and 4: " +
+      "serein names a rarer, more distinctive moment — rain falling " +
+      "from a clear evening sky — whose paradox lands as surprise, " +
+      "while aubade's dawn song, though lovely, is a familiar poetic " +
+      "trope. Serein stands alone harder, so the pair is not a tie.",
   },
 ];
 
