@@ -20,6 +20,14 @@
 // below is therefore re-run with that fact included: apricity now loses
 // to both rivals on freshness, and the previous runner-up, "zugzwang",
 // becomes the pairwise winner. "susurrus" remains the next backup.
+//
+// Second resubmit revision: "zugzwang" then ALSO came back with
+// identical_text_of (another account had entered it earlier), so it is
+// dead by the same freshness logic. Re-running the ranking with both
+// collisions included leaves "susurrus" as the only live candidate —
+// and it is a strong one on its own terms: a word that enacts its
+// meaning in one breath and stands alone with no explanation. It
+// becomes the pairwise winner below.
 
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -47,7 +55,9 @@ const CANDIDATES: Candidate[] = [
       "Chess: the compulsion to move when every legal move makes your " +
       "position worse. Strangeness and power in one harsh, memorable " +
       "sound, and a whole drama of trapped agency — but the full charge " +
-      "needs the chess idea behind it.",
+      "needs the chess idea behind it. ELIMINATED on second resubmit: " +
+      "also already entered identically by another account " +
+      "(identical_text_of), so it too is no longer a fresh choice.",
   },
   {
     word: "susurrus",
@@ -68,38 +78,38 @@ interface Verdict {
 
 // Pairwise verdicts, each decided by the first judge criterion where the
 // two words differ (all three are real single words, so criterion 1
-// never decides here). Revised after the identical-text collision:
-// apricity is already entered word-for-word by another account, so it
-// fails criterion 4 (fresh, unexpected choice) against any rival that
-// is not already in the field, whatever its other merits.
+// never decides here). Revised after TWO identical-text collisions:
+// apricity and zugzwang are both already entered word-for-word by other
+// accounts, so each fails criterion 4 (fresh, unexpected choice)
+// against a rival that is not already in the field, whatever its other
+// merits. Susurrus is the only candidate not already in the field.
 const VERDICTS: Verdict[] = [
   {
     a: "apricity",
     b: "zugzwang",
     winner: "zugzwang",
     reason:
-      "Apricity's scene-plus-surprise edge is moot: the word is already " +
-      "in the field identically, so it is not a fresh choice and the " +
-      "entry carrying it is dead. Zugzwang is unentered, strange, and " +
-      "carries stakes, so it takes criterion 4 outright.",
+      "Both words are already in the field identically, so neither can " +
+      "be this entry's fresh choice; on stakes alone zugzwang takes " +
+      "the pair, but the win is moot — a dead word cannot be picked.",
   },
   {
     a: "apricity",
     b: "susurrus",
     winner: "susurrus",
     reason:
-      "Same freshness failure: apricity duplicates an existing entry, " +
-      "while susurrus is unentered and enacts its own meaning in one " +
-      "breath. A live, lesser word beats a dead, lovelier one.",
+      "Apricity duplicates an existing entry, while susurrus is not " +
+      "already in the field and enacts its own meaning in one breath. " +
+      "A live word beats a dead, lovelier one.",
   },
   {
     a: "zugzwang",
     b: "susurrus",
-    winner: "zugzwang",
+    winner: "susurrus",
     reason:
-      "Zugzwang carries stakes — forced motion, worsening odds — where " +
-      "susurrus carries only texture. Criterion 2's power and " +
-      "strangeness beat pure euphony here.",
+      "Zugzwang's stakes edge is moot: it duplicates an existing " +
+      "entry, so it fails freshness outright. Susurrus is live, and " +
+      "its sound enacts its meaning — texture that stands alone.",
   },
 ];
 
