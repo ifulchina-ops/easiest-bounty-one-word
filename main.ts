@@ -12,24 +12,21 @@
 // pairwise winner is written out. The runner-up is kept as the backup if
 // the winner ever needs replacing.
 //
-// Resubmit revisions so far: "apricity", then "zugzwang", then
-// "susurrus", then "psithurism" each came back with identical_text_of
-// pointing at another account's earlier entry — the same word was
-// already in the field, so each is effectively dead: a duplicate cannot
-// be a fresh choice (criterion 4) and cannot stand alone as this
-// entry's own pick. The field keeps converging on famous aesthetic
-// words, so the next pick must be a real dictionary word that is rare
-// enough to plausibly still be unclaimed.
+// Resubmit history: "apricity", "zugzwang", "susurrus" and "psithurism"
+// each came back identical to another account's earlier entry — the
+// field keeps converging on famous aesthetic words, and a duplicate
+// cannot be a fresh choice (criterion 4). The standing entry "serein"
+// scored clean but sits mid-field: pretty, quiet, passive. To move up,
+// the next pick must leave the aesthetic shelf and carry a human
+// charge a judge feels before it thinks.
 //
-// Fourth resubmit revision (R5): the standing entry "psithurism" is
-// identical to an earlier entry by another account, so it is dead by
-// the same freshness logic. Two new candidates enter the ranking:
-// "serein" — fine rain falling after sunset from a clear sky — and
-// "aubade" — a dawn song or poem. Both are real single words, both
-// carry a whole scene in one breath, and neither duplicates any of
-// this entry's earlier picks. The pairwise ranking below is re-run
-// with the psithurism collision included: serein takes both pairs and
-// becomes the winner; aubade is the backup.
+// Next revision (R6, entered in the R2 slot): two new candidates enter
+// the ranking. "gigil" — Tagalog for the overwhelming urge to squeeze
+// or pinch something unbearably cute — and "cacoethes" — an irresistible
+// urge to do something inadvisable. Both name a compulsion rather than
+// a scene. The pairwise ranking below is re-run against the standing
+// "serein": gigil takes both of its pairs and becomes the winner;
+// cacoethes beats serein on charge and is the backup.
 
 import { mkdirSync, readFileSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -42,35 +39,36 @@ interface Candidate {
 
 const CANDIDATES: Candidate[] = [
   {
-    word: "psithurism",
+    word: "gigil",
     caseFor:
-      "The sound of wind whispering through the trees. An old, real " +
-      "dictionary word whose very spelling hisses and rustles — it " +
-      "enacts the sound it names, lands in one breath, and carries a " +
-      "whole outdoor scene (canopy, breeze, hush) with no explanation. " +
-      "ELIMINATED on fourth resubmit: already entered identically by " +
-      "another account (identical_text_of), so it is no longer a " +
-      "fresh choice.",
+      "Tagalog: the overwhelming urge to squeeze or pinch something " +
+      "unbearably cute — cheeks, a kitten, a baby's foot. A real, " +
+      "dictionary-listed word for a feeling everyone has had and " +
+      "English never named. It lands in one breath with humor and " +
+      "warmth at once, carries a physical charge (you feel it in " +
+      "your hands), and is a genuinely fresh pick: it leaves the " +
+      "aesthetic-weather shelf the field keeps converging on. Five " +
+      "letters, so it also wins any exact tie-break.",
   },
   {
-    word: "aubade",
+    word: "cacoethes",
     caseFor:
-      "A song or poem for dawn: lovers parting at first light, the " +
-      "brief bright edge before the day begins. A real, old word with " +
-      "a tender charge and a clean, musical shape — six letters, " +
-      "stands alone. Its scene is beautiful but familiar: dawn songs " +
-      "are a well-worn poetic trope, so the surprise is softer.",
+      "An irresistible urge to do something inadvisable — a mania, " +
+      "a compulsion you know is a bad idea. A real, old word with a " +
+      "dark, itchy charge and a strange, tumbling shape. It stands " +
+      "alone, but its pull is narrower than gigil's: it names the " +
+      "urge to transgress, where gigil names the urge to adore — " +
+      "and adoration lands faster and warmer in one breath.",
   },
   {
     word: "serein",
     caseFor:
       "Fine rain falling after sunset from a clear sky — rain with " +
       "no clouds to explain it. A real, rare dictionary word for a " +
-      "small paradox: you feel it on your skin while the evening sky " +
-      "stays open, calm, and already darkening. It lands in one " +
-      "breath, carries mystery and strangeness at once, and stands " +
-      "alone — the image needs no setup and no scene-setting. Six " +
-      "letters, so it also wins any exact tie-break.",
+      "small paradox, and this entry's standing pick. It is " +
+      "beautiful, but it is a passive scene on the same aesthetic " +
+      "shelf as apricity and psithurism, where the field already " +
+      "crowds. Pretty and quiet loses to a word with a pulse.",
   },
 ];
 
@@ -81,45 +79,47 @@ interface Verdict {
   reason: string;
 }
 
-// Pairwise verdicts, each decided by the first judge criterion where the
-// two words differ (all three are real single words, so criterion 1
-// never decides here). Revised after the psithurism identical-text
-// collision: psithurism is already entered word-for-word by another
-// account, so it fails criterion 4 (fresh, unexpected choice) against
-// any rival not already in the field, whatever its other merits.
+// Pairwise verdicts, each decided by the first judge criterion where
+// the two words differ (all three are real single words, so criterion
+// 1 never decides here). The standing entry serein is the beaten
+// rival: it already scored, so a resubmit only makes sense if the new
+// winner beats it head-to-head on the judge's own criteria.
 const VERDICTS: Verdict[] = [
   {
-    a: "psithurism",
-    b: "aubade",
-    winner: "aubade",
+    a: "gigil",
+    b: "cacoethes",
+    winner: "gigil",
     reason:
-      "Psithurism duplicates an existing entry, so it cannot be this " +
-      "entry's fresh choice. Aubade is live and carries a precise, " +
-      "tender dawn scene in one breath. A live word beats a dead one.",
+      "Both name an urge, so the pair turns on criteria 2 and 5: " +
+      "gigil lands in one breath — cute, funny, physical — while " +
+      "cacoethes needs its darker gloss to charge up. Gigil also " +
+      "stands alone harder: five letters that sound like the " +
+      "squeak they describe, against nine that tumble. Gigil " +
+      "wins on landing, charge, and the tie-break alike.",
   },
   {
-    a: "psithurism",
+    a: "gigil",
     b: "serein",
-    winner: "serein",
+    winner: "gigil",
     reason:
-      "Psithurism's sound-enacting edge is moot: it duplicates an " +
-      "existing entry and fails freshness outright. Serein is live, " +
-      "and its clear-sky evening rain is stranger and more surprising " +
-      "than a wind sound — it beats psithurism on freshness and " +
-      "matches it on charge.",
+      "Decided on criteria 2, 3 and 4. Serein is a lovely passive " +
+      "scene — rain, evening, stillness — on the aesthetic shelf " +
+      "where this field already crowds. Gigil is an active human " +
+      "compulsion every reader has felt in their own hands, funny " +
+      "and warm at once, and a fresher choice precisely because " +
+      "it is not another pretty weather word. A word with a pulse " +
+      "beats a word with a view.",
   },
   {
-    a: "aubade",
+    a: "cacoethes",
     b: "serein",
-    winner: "serein",
+    winner: "cacoethes",
     reason:
-      "Both are live, fresh, and scene-carrying, and both are six " +
-      "bytes, so the tie-break cannot separate them — this pair must " +
-      "be decided outright. It is decided on criteria 2 and 4: " +
-      "serein names a rarer, more distinctive moment — rain falling " +
-      "from a clear evening sky — whose paradox lands as surprise, " +
-      "while aubade's dawn song, though lovely, is a familiar poetic " +
-      "trope. Serein stands alone harder, so the pair is not a tie.",
+      "Both are live and rare, so the pair turns on criterion 3, " +
+      "charge. Serein's clear-sky rain is strange but still; " +
+      "cacoethes itches — an urge to do the inadvisable thing, " +
+      "felt in the body before it is understood. Charge beats " +
+      "calm here, so cacoethes takes the pair and the backup slot.",
   },
 ];
 
@@ -155,11 +155,18 @@ function report(wins: Map<string, number>): void {
   for (const v of VERDICTS) {
     console.log(`${v.a} vs ${v.b} -> ${v.winner}: ${v.reason}`);
   }
-  for (const c of CANDIDATES) {
+  const ranked = [...CANDIDATES].sort((x, y) => {
+    const d = (wins.get(y.word) ?? 0) - (wins.get(x.word) ?? 0);
+    return d !== 0 ? d : byteSize(x.word) - byteSize(y.word);
+  });
+  for (const c of ranked) {
     console.log(
       `${c.word}: ${wins.get(c.word) ?? 0} pairwise wins, ${byteSize(c.word)} bytes`,
     );
   }
+  // Name the backup out loud: if the winner ever collides with an
+  // earlier entry, the runner-up is the tested replacement.
+  console.log(`backup: ${ranked[1].word}`);
 }
 
 function assertOneWord(word: string): void {
